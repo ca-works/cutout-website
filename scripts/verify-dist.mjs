@@ -104,7 +104,7 @@ for (const file of files) {
   if (!csp) fail(file, 'missing CSP meta');
   else if (csp[1].replaceAll('&#39;', "'") !== EXPECTED_CSP) fail(file, `unexpected CSP: ${csp[1]}`);
   if (html.indexOf('http-equiv="Content-Security-Policy"') > html.indexOf('<link')) fail(file, 'CSP must come before any resource');
-  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
     const attrs = m[1];
     if (/type="application\/ld\+json"/.test(attrs)) continue;
     if (!/\bsrc="/.test(attrs) || m[2].trim()) fail(file, 'inline script');
